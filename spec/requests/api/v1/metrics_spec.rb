@@ -135,5 +135,19 @@ RSpec.describe "API::V1::Metrics", type: :request do
         expect(body['sample_matches']).to eq([{'review_id' => 3, 'snippet' => 'I love this'}])
       end
     end
+
+    it "returns density of term when term is not a singular word" do
+       get '/api/v1/keyword_density', params: {
+          app_id: 'com.test.app',
+          start_date: '2025-01-01',
+          end_date: '2025-01-31',
+          term: 'addictive and fun'
+        }
+        expect(response).to have_http_status(:ok)
+        body = JSON.parse(response.body)
+        expect(body['total_reviews']).to eq(2)
+        expect(body['matching_reviews']).to eq(1)
+        expect(body['density_percent']).to be_within(0.0001).of(50.0)
+    end
   end
 end
