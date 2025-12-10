@@ -2,7 +2,7 @@ module Api
   module V1
     class MetricsController < ApplicationController
       # GET /api/v1/keyword_density
-      # params: app_id, start_date, end_date, term, country (opt), min_rating (opt), whole_word (opt), sample (opt)
+      # params: app_id, start_date, end_date, term, country (opt), min_rating (opt), max_rating(opt), whole_word (opt), sample (opt)
       def keyword_density
         app_id = params[:app_id]
         term   = params[:term]
@@ -16,6 +16,7 @@ module Api
 
         country     = params[:country]
         min_rating  = params[:min_rating]
+        max_rating  = params[:max_rating]
         whole_word  = ActiveModel::Type::Boolean.new.cast(params[:whole_word]) || false
         sample_size = (params[:sample] || 5).to_i
 
@@ -23,6 +24,7 @@ module Api
                          .between_dates(start_date, end_date)
                          .from_country(country)
                          .with_min_rating(min_rating)
+                         .with_max_rating(max_rating)
 
         total = reviews.count
 

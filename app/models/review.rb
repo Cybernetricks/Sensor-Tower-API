@@ -13,5 +13,6 @@ class Review < ApplicationRecord
     end
   }
   scope :with_min_rating, ->(min_rating) { where('rating >= ?', min_rating) if min_rating.present? }
+  scope :with_max_rating, ->(max_rating) { where('rating <= ?', max_rating) if max_rating.present? }
   scope :from_country, ->(country) { where(country: country) if country.present? }
 end
