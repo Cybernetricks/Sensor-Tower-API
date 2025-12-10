@@ -32,7 +32,6 @@ module Api
           render json: empty_response(app_id, term) and return
         end
 
-        # Build case-insensitive matcher
         matcher = build_matcher(term, whole_word)
 
         matched = []
@@ -85,7 +84,6 @@ module Api
         Date.parse(date_str) rescue nil
       end
 
-      # Build a case-insensitive regex matcher
       def build_matcher(term, whole_word)
         escaped = Regexp.escape(term)
 

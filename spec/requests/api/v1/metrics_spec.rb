@@ -24,6 +24,20 @@ RSpec.describe "API::V1::Metrics", type: :request do
         expect(body['density_percent']).to be_within(0.0001).of(100.0)
       end
 
+      it "outside date range" do
+        get '/api/v1/keyword_density', params: {
+          app_id: 'com.test.app',
+          start_date: '2024-01-01',
+          end_date: '2024-12-31',
+          term: 'addictive'
+        }
+        expect(response).to have_http_status(:ok)
+        body = JSON.parse(response.body)
+        expect(body['total_reviews']).to eq(0)
+        expect(body['matching_reviews']).to eq(0)
+        expect(body['density_percent']).to be_within(0.0001).of(0.0)
+      end
+
       it "across date range of same date" do
         get '/api/v1/keyword_density', params: {
           app_id: 'com.test.app',
@@ -36,6 +50,14 @@ RSpec.describe "API::V1::Metrics", type: :request do
         expect(body['total_reviews']).to eq(1)
         expect(body['matching_reviews']).to eq(1)
         expect(body['density_percent']).to be_within(0.0001).of(100.0)
+      end
+
+      it "across no date range" do
+        get '/api/v1/keyword_density', params: {
+          app_id: 'com.test.app',
+          term: 'addictive'
+        }
+        expect(response).to have_http_status(:bad_request)
       end
 
       it "after date" do
